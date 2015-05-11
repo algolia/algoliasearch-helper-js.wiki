@@ -16,14 +16,13 @@ The configuration is pretty much the same but all the parameters are specified b
 
 ## Getting the response
 
-The v1 was based on callback. With the method search you would trigger the search,
-and once the results were fetched, it would call the provided callback, providing
-an error if applicable and the results otherwise. It looked like that :
+The V1 was based on callback. With the `search()` method you would trigger the search
+and once the results were fetched it would call the provided callback: providing
+an error if applicable and the results otherwise.
+
+In V1, it looked like that:
 
 ```javascript
-var client = algoliasearch( "app_id", "secret" );
-var helper = algoliasearchHelper( client, "myMainIndex" );
-
 helper.search( "query", function( err, result ){
   if( err ) {
     //error handling
@@ -36,14 +35,11 @@ helper.search( "query", function( err, result ){
 ```
 
 The newest version relies on events to give the results back. Two events
-can be triggered depending on whether you received an errror : "result" and "error".
+can be triggered depending on whether you received an error: `result` and `error`.
 
-The transpition of the v1 example below looks like that :
+The transposition of the V1 example below looks like that :
 
 ```javascript
-var client = algoliasearch( "app_id", "secret" );
-var helper = algoliasearchHelper( client, "myMainIndex" );
-
 helper.on( "result", function( result ) {
   //using the result
 } );
@@ -58,7 +54,7 @@ helper.setQuery( "query" ).search();
 
 ## Configuring a query
 
-The v2 propose a chainable API to set the state of the search. Also no setters
+The V2 propose a chainable API to set the state of the search. Also no setters
 will ever trigger a search by itself.
 
 ```javascript
@@ -102,7 +98,7 @@ also added a method to the response : [`getFacetByName`](http://algolia.github.i
 
 This last method works with facets and disjunctive facets.
 
-v1:
+V1:
 ```javascript
 helper.search( "", function( err, results ){
   if( err ) return; // ERROR
@@ -115,7 +111,7 @@ helper.search( "", function( err, results ){
 } );
 ```
 
-v2:
+V2:
 ```javascript
 helper.on( "change", function( results ) {
   // Render all the facets
@@ -130,11 +126,10 @@ helper.on( "change", function( results ) {
 ### Facets information are aggregated in the same place
 
 We also made a few changes in the way the facet informations are aggregated. There are
-no facetsStats object, and the data are not arrays in facets or disjunctiveFacets
-attributes anymore. Now all those are aggregated in objects in the facets and disjunciveFacet
+no more `facetsStats` objects, those stats are now aggregated in the `facets` and `disjunctiveFacets`
 attributes.
 
-in v1, it looked like that :
+In V1, it looked like that:
 
 ```javascript
 {
@@ -174,7 +169,7 @@ in v1, it looked like that :
 
 ```
 
-V2 response : 
+V2 response: 
 
 ```javascript
 {
@@ -217,7 +212,7 @@ V2 response :
 ## Thinking with the helper 
 
 The API of V2 is almost the same as the one from V1. There is notable change, though.
-There is only one method that will trigger a search to Algolia : `helper.search`.
+There is only one method that will trigger a search to Algolia: `helper.search`.
 The others will either let you change the current state or read information of
 the state directly. 
 
