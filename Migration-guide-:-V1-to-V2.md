@@ -37,7 +37,7 @@ helper.search( "query", function( err, result ){
 The newest version relies on events to give the results back. Two events
 can be triggered depending on whether you received an error: `result` and `error`.
 
-The transposition of the V1 example below looks like that :
+In V2, it looks like that :
 
 ```javascript
 helper.on( "result", function( result ) {
