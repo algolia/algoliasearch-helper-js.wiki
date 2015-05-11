@@ -1,6 +1,4 @@
-# Initialization
-
-## The configuration
+## Configuring the helper
 
 The configuration is similar to V1 :
 
@@ -58,7 +56,7 @@ helper.on( "error", function( err ) {
 helper.setQuery( "query" ).search();
 ```
 
-## Make a query
+## Configuring a query
 
 The v2 propose a chainable API to set the state of the search. Also no setters
 will ever trigger a search by itself.
@@ -69,11 +67,146 @@ helper.setQuery( $q.val() )
       .search();
 ```
 
-## Stateful API and consistency
+## Handling the facets
+
+The format of the response you get from the helper is different from the one you get
+from the raw API. The helper's job is to make your life easier and so it aggregates
+the several responses it gets from Algolia API into one consistent object. This
+is especially true for facets handling.
+
+To help you further in processing those data, we've made some changes in the way
+the facets are structured.
+
+### Facets are in the order of the configuration
+
+Facets and disjunctive facets attributes in the response are now arrays instead
+of objects. Therefore going through the facets as you ordered them is now trivial.
+
+Yet it makes it harder to get to a specifically named facet. That's why we
+also added a method to the response : [`getFacetByName`](http://algolia.github.io/algoliasearch-helper-js/docs/SearchResults.html#getFacetByName).
+
+This last method works with facets and disjunctive facets.
+
+v1:
+```javacript
+helper.search( "", function( err, results ){
+  if( err ) return; // ERROR
+  else {
+    for( var facetName in results.disjunctiveFacets ) {
+      renderFacet( results.disjunctiveFacets[ facetName ] );
+    }
+    renderFacet( results.disjunctiveFacets[ "salePrice" ] );
+  }
+} );
+```
+
+v2:
+```javacript
+helper.on( "change", function( results ) {
+  // Render all the facets
+  results.disjunctiveFacets.forEach( function( f ) {
+    renderFacet( f );
+  } );
+  // Get a specific facet by name
+  renderFacet( results.getFacetByName( "salePrice" ) );
+} );
+```
+
+### Facets information are aggregated in the same place
+
+We also made a few changes in the way the facet informations are aggregated. There are
+no facetsStats object, and the data are not arrays in facets or disjunctiveFacets
+attributes anymore. Now all those are aggregated in objects in the facets and disjunciveFacet
+attributes.
+
+in v1, it looked like that :
+
+```javascript
+{
+   "facets_stats" : {
+      "salePrice" : {
+         "min" : 0.49,
+         "max" : 5999.98,
+         "avg" : 124.627
+      }
+   },
+   "disjunctiveFacets" : {
+      "category" : {
+         "Movies & TV Shows" : 1574,
+         "Headphones" : 188,
+         "iPad Cases, Covers & Sleeves" : 165,
+         "Flat-Panel TVs" : 190,
+         "Cell Phone Cases & Clips" : 572
+      }
+   },
+   "facets" : {
+      "salePrice" : {
+         "39.99" : 436,
+         "9.99" : 528,
+         "19.99" : 669,
+         "29.99" : 456,
+         "14.99" : 428
+      },
+      "shipping" : {
+         "Free shipping" : 5507
+      }
+   },
+   "hits" : [
+     ...
+   ],
+   ...
+}
+
+```
+
+V2 response : 
+
+```javacript
+{
+   "facets" : [
+      {
+         "data" : {
+            "14.99" : 428,
+            "9.99" : 528,
+            "29.99" : 456,
+            "19.99" : 669,
+            "39.99" : 436
+         },
+         "stats" : {
+            "avg" : 124.627,
+            "min" : 0.49,
+            "max" : 5999.98
+         },
+         "name" : "salePrice"
+      }
+   ],
+   "disjunctiveFacets" : [
+      {
+         "data" : {
+            "Flat-Panel TVs" : 190,
+            "Cell Phone Cases & Clips" : 572,
+            "Headphones" : 188,
+            "iPad Cases, Covers & Sleeves" : 165,
+            "Movies & TV Shows" : 1574
+         },
+         "name" : "category"
+      },
+   ],
+   "hits" : [
+     ...
+   ],
+   ...
+}
+```
+
+## Thinking with the helper 
 
 The API of V2 is almost the same as the one from V1. There is notable change, though.
-There is only one methode that will trigger a search to Algolia : search. The others
-will change the state, which is an object attached on the state property of the helper.
+There is only one method that will trigger a search to Algolia : `helper.search`.
+The others will either let you change the current state or read information of
+the state directly. 
+
+The state is an object attached on the `state` property of the helper.
 
 ```javacript
 // We start we a new helper. The query is set to "" by default
