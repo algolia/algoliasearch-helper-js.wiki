@@ -62,9 +62,24 @@ The v2 propose a chainable API to set the state of the search. Also no setters
 will ever trigger a search by itself.
 
 ```javascript
+// salePrice is defined as a disjunctive facet
 helper.setQuery( $q.val() )
-      .setPage( 0 )
+      .addNumericRefinement( "salePrice", ">", 100 )
+      .addNumericRefinement( "salePrice", "<", 400 )
+      .addRefine( "category", "watch" )
       .search();
+```
+
+You don't have to store those parameters on your side, they are available
+in the state property of the helper.
+
+```javacript
+var currentMin = helper.state.numericRefinements[ "salePrice" ][ ">" ];
+var currentMax = helper.state.numericRefinements[ "salePrice" ][ ">" ];
+
+var currentQuery = helper.state.query;
+
+var currentlyRefinedCategory = helper.state.facetsRefinements[ "category" ];
 ```
 
 ## Handling the facets
