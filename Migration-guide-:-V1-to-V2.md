@@ -73,7 +73,7 @@ helper.setQuery( $q.val() )
 You don't have to store those parameters on your side, they are available
 in the state property of the helper.
 
-```javacript
+```javascript
 var currentMin = helper.state.numericRefinements[ "salePrice" ][ ">" ];
 var currentMax = helper.state.numericRefinements[ "salePrice" ][ ">" ];
 
@@ -103,7 +103,7 @@ also added a method to the response : [`getFacetByName`](http://algolia.github.i
 This last method works with facets and disjunctive facets.
 
 v1:
-```javacript
+```javascript
 helper.search( "", function( err, results ){
   if( err ) return; // ERROR
   else {
@@ -116,7 +116,7 @@ helper.search( "", function( err, results ){
 ```
 
 v2:
-```javacript
+```javascript
 helper.on( "change", function( results ) {
   // Render all the facets
   results.disjunctiveFacets.forEach( function( f ) {
@@ -176,7 +176,7 @@ in v1, it looked like that :
 
 V2 response : 
 
-```javacript
+```javascript
 {
    "facets" : [
       {
@@ -223,7 +223,7 @@ the state directly.
 
 The state is an object attached on the `state` property of the helper.
 
-```javacript
+```javascript
 // We start we a new helper. The query is set to "" by default
 
 // Now we set a value to it
