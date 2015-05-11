@@ -36,7 +36,7 @@ helper.search( "query", function( err, result ){
 ```
 
 The newest version relies on events to give the results back. Two events
-can be triggered depending on weither you received an errror : "result" and "error".
+can be triggered depending on whether you received an errror : "result" and "error".
 
 The transpition of the v1 example below looks like that :
 
