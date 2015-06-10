@@ -71,7 +71,7 @@ in the state property of the helper.
 
 ```javascript
 var currentMin = helper.state.numericRefinements[ "salePrice" ][ ">" ];
-var currentMax = helper.state.numericRefinements[ "salePrice" ][ ">" ];
+var currentMax = helper.state.numericRefinements[ "salePrice" ][ "<" ];
 
 var currentQuery = helper.state.query;
 
