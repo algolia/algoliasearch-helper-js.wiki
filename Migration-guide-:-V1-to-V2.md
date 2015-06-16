@@ -3,7 +3,7 @@
 The configuration is similar to V1 :
 
 ```javascript
-var client = algoliasearch( "app_id", "secret" );
+var client = algoliasearch( "applicationId", "apiKey" );
 
 var helper = algoliasearchHelper( client, "myMainIndex", { 
   facets : [ "mainCharacterFirstName", "year" ],
