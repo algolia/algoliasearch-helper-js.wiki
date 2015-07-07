@@ -3,7 +3,7 @@
 The configuration is similar to V1 :
 
 ```javascript
-var client = algoliasearch( "app_id", "secret" );
+var client = algoliasearch( "applicationId", "apiKey" );
 
 var helper = algoliasearchHelper( client, "myMainIndex", { 
   facets : [ "mainCharacterFirstName", "year" ],
@@ -71,7 +71,7 @@ in the state property of the helper.
 
 ```javascript
 var currentMin = helper.state.numericRefinements[ "salePrice" ][ ">" ];
-var currentMax = helper.state.numericRefinements[ "salePrice" ][ ">" ];
+var currentMax = helper.state.numericRefinements[ "salePrice" ][ "<" ];
 
 var currentQuery = helper.state.query;
 
