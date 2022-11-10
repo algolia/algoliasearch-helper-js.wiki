@@ -1,11 +1,11 @@
-### [Home](home.md)
+### [Home](Home.md)
 
-### [Getting started](getting%20started.md)
+### [Getting started](Getting%20started.md)
 
-### [Concepts](concepts.md)
+### [Concepts](Concepts.md)
 
-### [Examples](examples.md)
+### [Examples](Examples.md)
 
-### [Reference](reference.md)
+### [Reference](Reference.md)
 
-### [Upgrade](upgrade.md)
+### [Upgrade](Upgrade.md)
