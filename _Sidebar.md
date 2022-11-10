@@ -1,11 +1,11 @@
-### [Home](Home.md)
+### [[Home|Home.md]]
 
 ### [[Getting started|Getting-started]]
 
-### [Concepts](Concepts.md)
+### [[Concepts|Concepts]]
 
-### [Examples](Examples.md)
+### [[Examples|Examples]]
 
-### [Reference](Reference.md)
+### [{Reference|Reference]]
 
-### [Upgrade](Upgrade.md)
+### [[Upgrade|Upgrade.md]]
