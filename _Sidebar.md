@@ -1,6 +1,6 @@
 ### [Home](Home.md)
 
-### [Getting started](Getting%20started.md)
+### [Getting started](Getting-started.md)
 
 ### [Concepts](Concepts.md)
 
