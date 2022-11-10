@@ -1,6 +1,6 @@
 ### [Home](Home.md)
 
-### [Getting started](/wiki/Getting-started.md)
+### [[Getting started|Getting-started]]
 
 ### [Concepts](Concepts.md)
 
