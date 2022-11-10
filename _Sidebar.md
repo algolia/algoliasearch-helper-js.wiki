@@ -6,6 +6,6 @@
 
 ### [[Examples|Examples]]
 
-### [{Reference|Reference]]
+### [[Reference|Reference]]
 
 ### [[Upgrade|Upgrade.md]]
