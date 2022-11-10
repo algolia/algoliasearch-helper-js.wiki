@@ -1,11 +1,10 @@
-
 We are preparing to integrate the Helper directly inside InstantSearch, and for this are making some breaking changes. If you are happy using the current version of the Helper, there's no pressing need for you to upgrade to the next version. If you want to migrate to the next version of the Helper, breaking changes are in the following places:
 
-### Lodash
+# Lodash
 
 We have fully migrated away from lodash in v3. This means that there are some cases which used to accept incorrect shapes (objects where it should be arrays) will throw errors now.
 
-### URL sync
+# URL sync
 
 Synchronizing to the URL is no longer a responsibility of the Helper, but instead now it's a responsibility of the routing functionality of InstantSearch. This means the following methods no longer exist:
 
@@ -16,7 +15,7 @@ Synchronizing to the URL is no longer a responsibility of the Helper, but instea
 - `getForeignConfigurationInQueryString`
 - `setStateFromQueryString`
 
-### Events
+# Events
 
 The event payload now always is an object, instead of multiple arguments:
 
@@ -55,7 +54,7 @@ helper.on(
 );
 ```
 
-### Default values
+# Default values
 
 SearchParameters no longer contains a default value for the parameters, from the previous `undefined`, `""` or `0`, we now have no more values on the object by default, this means an empty SearchParameters now looks like this:
 
@@ -73,7 +72,7 @@ SearchParameters no longer contains a default value for the parameters, from the
 }
 ```
 
-### Errors on getters
+# Errors on getters
 
 There were multiple places in SearchParameters or SearchResults which would throw an error when e.g. a refinement is requested which isn't set up via facets. This behavior was confusing, and especially unhelpful in InstantSearch where we have situations where we try to fetch before the results are in. We chose for that reason to migrate those cases to the default response:
 
@@ -88,7 +87,7 @@ There were multiple places in SearchParameters or SearchResults which would thro
 - `SearchParameters.isDisjunctiveFacetRefined` -> false
 - `SearchParameters.isHierarchicalFacetRefined` -> false
 
-### Removed methods
+# Removed methods
 
 - `getQueryParameter` & `helper.state.getQueryParameter`
 
@@ -109,3 +108,4 @@ You need to filter the returned object yourself using e.g. `Object.fromEntries(O
 - `helper.getState` -> `helper.state`
 
 - `helper.isRefined` -> `helper.hasRefinements`
+
