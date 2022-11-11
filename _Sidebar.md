@@ -8,4 +8,4 @@
 
 ### [[Reference|Reference]]
 
-### [[Upgrade|Upgrade.md]]
+### [[Upgrade|Upgrade]]
