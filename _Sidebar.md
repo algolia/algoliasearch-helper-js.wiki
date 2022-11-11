@@ -1,8 +1,8 @@
 ### [[Home|Home.md]]
 
-### [[Getting started|Getting-started]]
-
 ### [[Concepts|Concepts]]
+
+### [[Getting started|Getting-started]]
 
 ### [[Examples|Examples]]
 
