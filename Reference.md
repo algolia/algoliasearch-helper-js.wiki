@@ -51,7 +51,7 @@ listening to the `searchQueueEmpty` event.
 {{> jsdoc jsdoc/helper/hasPendingRequests}}
 {{> jsdoc jsdoc/helper/clearCache}}
 
-# Derive / multi-queries
+# Derive
 
 {{> jsdoc jsdoc/helper/derive}}
 

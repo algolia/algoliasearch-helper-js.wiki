@@ -16,13 +16,13 @@ still being able to trigger the search. For example, the text search input
 will only set the `query` whereas the category list will only deal with
 facets. But both will trigger the search with the parameters of the other.
 
-![Search states](images/concepts/Search states.svg)
+![Search states](images/concepts/search_states.svg)
 
 Changing the parameters of the search with the Helper does not trigger the 
 search. Instead the changes are stored until the `search` method is called.
 Taking the first schema for reference, the updates look like that:
 
-![Setting parameters](images/concepts/Setting Parameters.svg)
+![Setting parameters](images/concepts/setting_parameters.svg)
 
 # Managed parameters
 
@@ -87,7 +87,7 @@ combined with AND. With excluding facets, you express that you **DO NOT**
 want values.
 
 These facets need to be declared so that the values can be retrieved and
-then filtered through the UI ([see the configuration](reference.html#conjunctive-facets)).
+then filtered through the UI ([[see the configuration|Reference#conjunctive-facets]]).
 
 ## Disjunctive faceting
 
@@ -104,7 +104,7 @@ and video projectors, each in their own category. By default, if you select
 TV then only the TV will be returned and therefore the facet values for the
 category will only be TV.
 
-![conjunctive facets](images/concepts/conjunctive facets.svg)
+![Conjunctive facets](images/concepts/conjunctive_facets.svg)
 
 The purpose of the disjunctive facets is to be able to search further than
 a single facet filter. To do that, the helper implements a second request that
@@ -116,10 +116,10 @@ one will retrieve the values for the category attribute. When the results come
 back from Algolia the two requests will be merged and a single list of values
 will be created.
 
-![disjunctive facets](images/concepts/disjunctive facets.svg)
+![Disjunctive facets](images/concepts/disjunctive_facets.svg)
 
 These facets need to be declared so that the values can be retrieved and
-then filtered through the UI ([see the configuration](reference.html#disjunctive-facets)).
+then filtered through the UI ([[see the configuration|Reference#disjunctive-facets]]).
 
 ## Hierarchical faceting
 
@@ -144,17 +144,17 @@ hierarchy of facet values.
 ```
 
 Since this is a feature built on top of the Algolia API, we expect the dataset to
-follow a hierarchical notation ([see the configuration](reference.html#hierarchical-facets)).
+follow a hierarchical notation ([[see the configuration|Reference#hierarchical-facets]]).
 
 # Special capabilities
 
 What makes the special sauce of the Helper is a conjunction of patterns and
 smart tricks to help you make the best search UI:
 
- - chainable API
- - event-based
- - immutable model
- - smart page handling
+ - Chainable API
+ - Event-based
+ - Immutable model
+ - Smart page handling
 
 ## Event based
 
@@ -208,17 +208,18 @@ provided back when the `result` event is fired.
  - if we want to create urls with different parameters, we can reuse the search
 parameters object and its api to create new states that we can serialize.
 
-![Search states](images/concepts/State is immutable.svg)
+![Search states](images/concepts/state_is_immutable.svg)
 
 ## Derivations of the helper: multi-queries
 
 Derivation is the ability to create virtual helpers to be able to generate
 requests based on the main JS Helper instance. For example, with this feature,
 you can:
- - query two indices at the same time.
- - search in the same index with different parameters.
 
-The virtual helpers are created by calling the [derive](reference.html#AlgoliaSearchHelper#derive) method with a *derivation
+ - Query two indices at the same time.
+ - Search in the same index with different parameters.
+
+The virtual helpers are created by calling the [[derive|Reference#derive]] method with a *derivation
 function*. The derivation function is used when `search` is called. For each
 derivated Helper, it will derive a new state from the main. All of those requests
 will be sent together along the main helper request. When Algolia answers come back,
@@ -226,7 +227,7 @@ the results will be dispatched to each helper via events (`error` or `result`).
 
 Here is a schematic view of the process happening during a search with derivated helpers:
 
-<img src="images/concepts/derive-simplified.svg" alt="derivation" style="max-width: 100%;margin: 0 5%;">
+![Derive](images/concepts/derive-simplified.svg)
 
 This schema only present a single derivated helper but there can be more than one.
 
@@ -263,11 +264,11 @@ you have now a better understanding of what makes the Helper very useful when bu
 instantsearch UI's.
 
 If you haven't already, we suggest that you have a look at the
-[getting started](gettingstarted.html) to quickly start your very own search. If you
-are more interested in going in-depth the helper, be sure to check out:
+[[Getting started guide|Getting-started]] to quickly start your very own search. If you
+are more interested in going in-depth the helper, be sure to check out the:
 
- - [The reference API](reference.html)
- - [The examples](examples.html)
+ - [[Reference documentation|Reference]]
+ - [[Examples|Examples]]
 
 If after all, you think that you need a more comprehensive and widget-based library,
-we made [instantsearch.js](https://community.algolia.com/instantsearch.js/) for that.
+we made [instantsearch.js](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/js/) for that.

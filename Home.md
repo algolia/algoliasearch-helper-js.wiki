@@ -1,5 +1,5 @@
 
-# Algolia's JS helper is companion to Algolia's JS API client, used by instantsearch.js
+**Algolia's JS helper is companion to Algolia's JS API client, used by instantsearch.js*.*
 
 It's a set of functions and patterns that make it possible to customize search experiences at a deeper level. Working side-by-side with the Algolia JS Client, the JS Helper exposes interfaces to perform advanced faceting, manage stateful parameters, and subscribe to events.
 
