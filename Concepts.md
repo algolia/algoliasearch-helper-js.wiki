@@ -33,10 +33,10 @@ and delivers great expressivity. For example, you can specify ranges of values
 for numerical attributes. You can also define facets on string based attributes,
 which let you filter on specific values.
 
-Managing those kind of parameters is hard in a UI context because you need:
+Managing those kind of parameters is hard in a UI context because you need to:
 
- - to know the current state
- - to manipulate specifically the part, the UI component is responsible for
+ - Know the current state
+ - Manipulate the part, the UI component is responsible for
 
 And of course, you don't want to manipulate a deep structure of arrays and
 objects by hand.

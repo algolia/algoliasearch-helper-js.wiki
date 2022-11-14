@@ -287,4 +287,4 @@ a more off-the-shelf solution, consult the InstantSearch documentation:
 - [Angular](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/angular/)
 - [Android](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/android/)
 - [iOS](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/ios/)
-- [Flutter](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/flutter/))
+- [Flutter](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/flutter/)
