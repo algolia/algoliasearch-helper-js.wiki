@@ -7,26 +7,25 @@ easy access to advanced search filters.
 
 This **getting started** will show you how to:
 
- - integrate the helper in a webpage
- - build a complete search-as-you-type experience without a JS framework
- - use advanced Algolia filtering
- - build the according UI
+ - Integrate the helper in a webpage
+ - Build a complete search-as-you-type experience without a JS framework
+ - Use advanced Algolia filtering
+ - Build the UI.
 
-The getting started will use jQuery for the sake of simplicity. However,
+The getting started app will use jQuery for the sake of simplicity. However,
 the Helper is agnostic and can also be used with other frameworks or
 libraries.
 
-In order to follow this tutorial you need to have access to an Algolia index.
+To follow this tutorial you need to have access to an Algolia index.
 The easiest way to follow this tutorial is by using the provided
 credentials, using our ecommerce dataset. You can also adapt it to
 your own dataset.
 
- > In order to use the full power of Algolia in the most efficient manner
- > we have created [InstantSearch.js](https://community.algolia.com/instantsearch.js/v2/) and
- > [react-instantsearch](https://community.algolia.com/react-instantsearch/) to
- > quickly build search UIs.
+ > Algolia's InstantSearch library ([JavaScript](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/js/) | [React](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/react/) | [React Hooks](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/react-hooks/) | [Vue](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/vue/) | [Angular](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/angular/) | [Android](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/android/) [iOS](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/ios/) | [Flutter](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/flutter/)) helps you build search UIs in the most efficient manner.
 
-# Using the provided dataset
+# Data
+
+## Using the provided dataset
 
 For the purpose of this tutorial, we'll use our ecommerce dataset. For further
 reference, here are the credentials that we're going to use:
@@ -35,9 +34,7 @@ reference, here are the credentials that we're going to use:
  - `apiKey`: `249078a3d4337a8231f1665ec5a44966`
  - `indexName`: `bestbuy`
 
-[Let's get started](#integrate)
-
-# Using your dataset
+## Using your dataset
 
 You need an [Algolia account](https://www.algolia.com/users/sign_up). You also need
 to [upload a dataset](https://www.algolia.com/doc/indexing/import-synchronize-data/javascript#importing-data)
@@ -56,24 +53,9 @@ in the application.
 
 The helper is available on different platforms. You can use it as a script or npm. As the helper extends the client, we need to import both of them.
 
-# Script tag
+## Script tag
 
-Using scripts, you can import the helper directly in your webpage. You will also need to import the [Algolia JS client](https://github.com/algolia/algoliasearch-client-js). To import the libraries, add those lines in your page:
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/algoliasearch@3/dist/algoliasearchLite.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/algoliasearch-helper@{{pkg.version}}/dist/algoliasearch.helper.min.js"></script>
-```
-
-## npm
-
-In an npm project, include the project with this command:
-
-`npm install --save algoliasearch algoliasearch-helper`
-
-You can also use Yarn:
-
-`yarn add algoliasearch algoliasearch-helper`
+Using scripts, you can import the helper directly in your webpage. You will also need to import the [Algolia JS client](https://www.algolia.com/doc/api-client/getting-started/install/javascript/?client=javascript#install-the-javascript-api-client).
 
 # First search
 
@@ -103,7 +85,7 @@ function renderHits(content) {
 
 At this point, we have no results yet. It's because we didn't trigger any search.
 For now, we will do an *empty search* on your index. This will return the results
-ordered according to the [custom ranking](https://www.algolia.com/doc/guides/relevance/ranking#custom-ranking). Let's see how to trigger the search:
+ordered according to the [custom ranking](https://www.algolia.com/doc/guides/managing-results/must-do/custom-ranking/#custom-ranking). Let's see how to trigger the search:
 
 ```javascript
 helper.search();
@@ -111,18 +93,15 @@ helper.search();
 
 The `search` method of the helper triggers the search with the current parameters
 saved in the helper. For the moment we have none, therefore the results contains
-the first records ordered by the [custom ranking](https://www.algolia.com/doc/guides/relevance/ranking#custom-ranking).
+the first records ordered by the custom ranking.
 
-{{{codepen "AXbmEX" 300}}}
+> [See this on CodePen](https://codepen.io/Algolia/pen/rLYQxL)
 
-<div class='chapter-summary'>
-{{#md}}
-You now know:
- - how to **instantiate** the helper
- - **listen** to the `result` event and **read the results** from Algolia
- - **trigger a search** to algolia
-{{/md}}
-</div>
+You now know how to:
+ - **Instantiate** the helper
+ - **Listen** to the `result` event
+ - **Read the results** from Algolia
+ - **Trigger a search.**
 
 # Setting the query
 
@@ -190,17 +169,14 @@ function renderHits(content) {
 The object `_highlightResult` contains all the attributes that may be highlighted
 (by default, all the searchable attributes).
 
-{{{codepen "VjAVjX" 300}}}
+> [See this on CodePen](https://codepen.io/Algolia/pen/VjrVjX)
 
-<div class='chapter-summary'>
-{{#md}}
-In this part, we have seen:
- - how to **set the query** of the search
- - how to **trigger the search**
- - how to **display highlighting** to help our users
- - how to plug all these to make an interactive search
-{{/md}}
-</div>
+In this part, we have seen how to:
+
+ - **Set the search query**
+ - **Trigger the search**
+ - **Display highlighting** to help  users
+ - Plug all these together to make an interactive search
 
 # Adding facets
 
@@ -212,7 +188,7 @@ by Algolia will only be those for which the attribute `type` has `movie` as a va
 If you're using your own data in this tutorial, you must add the attributes you
 want to facet in the [display configuration of your index](https://www.algolia.com/explorer#?tab=display).
 By the way, we also have a complete documentation
-[on this subject](https://www.algolia.com/doc/guides/search/filtering-faceting#faceting).
+[on this subject](https://www.algolia.com/doc/guides/managing-results/refine-results/filtering/#faceting).
 
 First we should declare that we want to use the attribute `type` as a facet. This is done
 during the initialization of the helper.
@@ -250,8 +226,7 @@ function renderFacetList(content) {
 }
 ```
 
-The method [getFacetValues](reference.html#SearchResults#getFacetValues) returns the list of values usable to filter
-an attribute. The object returned by this method contains three properties:
+The [[getFacetValues|Reference#getFacetValues]] method returns the list of values usable to filter an attribute. The object returned by this method contains three properties:
 
  - `name`: the value of the facet
  - `count`: the number of items in the whole results
@@ -273,24 +248,20 @@ values that are meaningful for the current other parameters. Try typing
 *apple* and the filter item *movie* will be removed.
 
 This kind of facets are called *conjunctive facets* but they are not the only
-kind of filtering that you can apply with the helper. You can also do:
+kind of filtering that you can apply with the helper. You can also implement:
 
- - disjunctive faceting (for making multiple choices filters)
- - hierarchical faceting (for making hierarchical navigations)
- - numerical filtering
- - tag filtering
+ - Disjunctive faceting (for making multiple choices filters)
+ - Hierarchical faceting (for making hierarchical navigations)
+ - Numerical filtering
+ - Tag filtering.
 
-{{{codepen "ZOamyB" 300}}}
+ > [See this on CodePen](https://codepen.io/Algolia/pen/ezeQRB)
 
-<div class='chapter-summary'>
-{{#md}}
-In this part, we have seen:
+In this part, you learned how to:
 
- - how to **declare a facet** in the configuration of the helper
- - how to **display the facet values** computed by the API
- - how to **refine a facet**
-{{/md}}
-</div>
+ - **Declare a facet** in the Helper configuration
+ - **Display the facet values** computed by the API
+ - **Refine a facet**
 
 # Going further
 
@@ -300,12 +271,20 @@ Helper, as well as the mechanics involved.
 
 Here are some pointers on where to go next:
 
- - [the instantsearch tutorial](https://www.algolia.com/doc/guides/building-search-ui/getting-started/js/), for a more in-depth UI/UX oriented tutorial
- - [the reference documentation](reference.html), to see the whole possibilities of the Helper API
- - [the examples](examples.html), to see how to implement common patterns using the Helper
- - [the concepts](concepts.html), for a more high level presentation of the Helper API
+ - [Instantsearch tutorial](https://www.algolia.com/doc/guides/building-search-ui/getting-started/js/), for a more in-depth UI/UX oriented tutorial
+ - [[Reference documentation|Reference]], to see the whole possibilities of the Helper API
+ - [[Examples|Examples]], to see how to implement common patterns using the Helper
+ - [[Concepts|Concepts]], for a high-level presentation of the Helper API
 
 Last but not least, the Helper is an intermediate API on top of the client
 and it doesn't solve the UI complexity on its own. If you're looking for
-a more off-the-shelf solution, we created [instantsearch.js](https://community.algolia.com/instantsearch.js/)
-which reuses the helper internally.
+a more off-the-shelf solution, consult the InstantSearch documentation:
+
+- [JavaScript](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/js/)
+- [React](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/react/)
+- [React Hooks](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/react-hooks/)
+- [Vue](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/vue/)
+- [Angular](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/angular/)
+- [Android](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/android/)
+- [iOS](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/ios/)
+- [Flutter](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/flutter/))

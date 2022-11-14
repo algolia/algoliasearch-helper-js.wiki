@@ -1,4 +1,4 @@
-### [[Home|Home.md]]
+### [[Home|Home]]
 
 ### [[Concepts|Concepts]]
 

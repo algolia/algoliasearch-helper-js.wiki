@@ -270,5 +270,13 @@ are more interested in going in-depth the helper, be sure to check out the:
  - [[Reference documentation|Reference]]
  - [[Examples|Examples]]
 
-If after all, you think that you need a more comprehensive and widget-based library,
-we made [instantsearch.js](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/js/) for that.
+Algolia's InstantSearch offers a comprehensive widget-based library for a variety of technology stacks:
+
+- [JavaScript](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/js/)
+- [React](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/react/)
+- [React Hooks](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/react-hooks/)
+- [Vue](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/vue/)
+- [Angular](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/angular/)
+- [Android](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/android/)
+- [iOS](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/ios/)
+- [Flutter](https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/flutter/))
