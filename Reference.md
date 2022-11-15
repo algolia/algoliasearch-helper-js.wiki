@@ -1635,15 +1635,116 @@ This attribute contains the list of all the conjunctive facets used. This list w
 
 ### facetsExcludes
 
- {{> jsdoc jsdoc/state/facetsRefinements}} {{> jsdoc jsdoc/state/hierarchicalFacets}} {{> jsdoc jsdoc/state/hierarchicalFacetsRefinements}} {{> jsdoc jsdoc/state/numericRefinements}} {{> jsdoc jsdoc/state/tagRefinements}}
+`facetsExcludes - { string: SearchParameters.FacetList }`
+\
+This attribute contains all the filters that need to be excluded from the conjunctive facets. Each facet must be properly defined in the [`facets`](#facets) attribute.
+
+The key is the name of the facet, and the `FacetList` contains all filters excluded for the associated facet name.
+
+When querying algolia, the values stored in this attribute will be translated into the `facetFilters` attribute.
+
+### facetsRefinements
+
+`facetsRefinements - { string: SearchParameters.FacetList }`
+
+This attribute contains all the filters that need to be applied on the conjunctive facets. Each facet must be properly defined in the [`facets`](#facets) attribute.
+
+The key is the name of the facet, and the `FacetList` contains all filters selected for the associated facet name.
+
+When querying algolia, the values stored in this attribute will be translated into the `facetFilters` attribute.
+
+### hierarchicalFacets
+
+`hierarchicalFacets - string[]object[]`
+
+This attribute contains the list of all the hierarchical facets used. This list will be added to requested facets in the facets attribute sent to algolia. Hierarchical facets are a sub type of disjunctive facets that let you filter faceted attributes hierarchically
+ 
+### hierarchicalFacetsRefinements
+
+`hierarchicalFacetsRefinements - { string: SearchParameters.FacetList }`
+
+This attribute contains all the filters that need to be applied on the hierarchical facets. Each facet must be properly defined in the [`hierarchicalFacets`](#hierarchicalfacets) attribute.
+
+The key is the name of the facet, and the `FacetLis`t` contains all filters selected for the associated facet name. The `FacetList` values are structured as a string that contain the values for each level separated by the configured separator.
+
+When querying Algolia, the values stored in this attribute will be translated into the `facetFilters` attribute
+
+### numericRefinements
+
+`numericRefinements - { string: SearchParameters.OperatorList }`
+
+This attribute contains all the filters that need to be applied on the numeric attributes.
+
+The key is the name of the attribute, and the value is the filters to apply to this attribute.
+
+When querying Algolia, the values stored in this attribute will be translated into the `numericFilters` attribute.
+
+### tagRefinements
+
+`tagRefinements - string[]`
+
+This attribute contains all the tags used to refine the query.
+
+When querying Algolia, the values stored in this attribute will be translated into the `tagFilters` attribute.
+
 
 ## Methods
 
+### addDisjunctiveFacet
+
+`addDisjunctiveFacet ( facet ) ⇒ SearchParameters`
+
+Add a disjunctive facet to the disjunctiveFacets attribute of the helper configuration, if it isn't already present.
+
+#### Parameter
+
+Parameter | Type | Description
+-|-|-
+`facet`|`string`|Disjunctive facet name to add
+
+#### Returns
+
+[`SearchParameters`](#searchparameters)
+
+### addDisjunctiveFacetRefinement
+
+`addDisjunctiveFacetRefinement ( facet, value ) ⇒ SearchParameters`
+
+![chainable](images/buttons/chainable.svg) [![event:change](images/buttons/event_change.svg)](#eventchange)
+
+Add a disjunctive facet to the disjunctiveFacets attribute of the Helper configuration, if it isn't already present.
+
+#### Parameters
+
+Parameter | Type | Description
+-|-|-
+`facet`|`string`|Attribute to apply the faceting on
+`value`|`string`|Value of the attribute (will be converted to string)
+
+#### Returns
+
+[`SearchParameters`](#searchparameters)
+
 ### addExcludeRefinement
 
-### [addDisjunctiveFacetRefinement](#adddisjunctivefacetrefinement)
+`addExcludeRefinement ( facetvalue ) ⇒ SearchParameters`
+
+Exclude a value from a standard facet.
+
+#### Parameters
+
+Parameter | Type | Description
+-|-|-
+`facet`|`string`|Attribute to apply the exclusion on
+`value`|`string`|Value of the attribute (will be converted to string)
+
+#### Returns
+
+[`SearchParameters`](#searchparameters)
+
+## addFacet
 
 
- 
-  {{> jsdoc jsdoc/state/addFacet}} {{> jsdoc jsdoc/state/addFacetRefinement}} {{> jsdoc jsdoc/state/addHierarchicalFacet}} {{> jsdoc jsdoc/state/addHierarchicalFacetRefinement}} {{> jsdoc jsdoc/state/addNumericRefinement}} {{> jsdoc jsdoc/state/addTagRefinement}} {{> jsdoc jsdoc/state/clearRefinements}} {{> jsdoc jsdoc/state/clearTags}} {{> jsdoc jsdoc/state/getConjunctiveRefinements}} {{> jsdoc jsdoc/state/getDisjunctiveRefinements}} {{> jsdoc jsdoc/state/getExcludeRefinements}} {{> jsdoc jsdoc/state/getHierarchicalFacetBreadcrumb}} {{> jsdoc jsdoc/state/getHierarchicalFacetByName}} {{> jsdoc jsdoc/state/getHierarchicalRefinement}} {{> jsdoc jsdoc/state/getNumericRefinements}} {{> jsdoc jsdoc/state/getNumericRefinement}} {{> jsdoc jsdoc/state/getRefinedDisjunctiveFacets}} {{> jsdoc jsdoc/state/getRefinedHierarchicalFacets}} {{> jsdoc jsdoc/state/getUnrefinedDisjunctiveFacets}} {{> jsdoc jsdoc/state/isConjunctiveFacet}} {{> jsdoc jsdoc/state/isDisjunctiveFacetRefined}} {{> jsdoc jsdoc/state/isDisjunctiveFacet}} {{> jsdoc jsdoc/state/isExcludeRefined}} {{> jsdoc jsdoc/state/isFacetRefined}} {{> jsdoc jsdoc/state/isHierarchicalFacetRefined}} {{> jsdoc jsdoc/state/isHierarchicalFacet}} {{> jsdoc jsdoc/state/isNumericRefined}} {{> jsdoc jsdoc/state/isTagRefined}} {{> jsdoc jsdoc/state/make}} {{> jsdoc jsdoc/state/removeExcludeRefinement}} {{> jsdoc jsdoc/state/removeFacet}} {{> jsdoc jsdoc/state/removeFacetRefinement}} {{> jsdoc jsdoc/state/removeDisjunctiveFacet}} {{> jsdoc jsdoc/state/removeDisjunctiveFacetRefinement}} {{> jsdoc jsdoc/state/removeHierarchicalFacet}} {{> jsdoc jsdoc/state/removeHierarchicalFacetRefinement}} {{> jsdoc jsdoc/state/removeTagRefinement}} {{> jsdoc jsdoc/state/setDisjunctiveFacets}} {{> jsdoc jsdoc/state/setFacets}} {{> jsdoc jsdoc/state/setHitsPerPage}} {{> jsdoc jsdoc/state/setPage}} {{> jsdoc jsdoc/state/setQueryParameters}} {{> jsdoc jsdoc/state/setQueryParameter}} {{> jsdoc jsdoc/state/setQuery}} {{> jsdoc jsdoc/state/setTypoTolerance}} {{> jsdoc jsdoc/state/toggleDisjunctiveFacetRefinement}} {{> jsdoc jsdoc/state/toggleExcludeFacetRefinement}} {{> jsdoc jsdoc/state/toggleConjunctiveFacetRefinement}} {{> jsdoc jsdoc/state/toggleHierarchicalFacetRefinement}} {{> jsdoc jsdoc/state/toggleFacetRefinement}} {{> jsdoc jsdoc/state/toggleTagRefinement}} {{> jsdoc jsdoc/state/validate}}
+ {{> jsdoc jsdoc/state/addFacetRefinement}} {{> jsdoc jsdoc/state/addHierarchicalFacet}} {{> jsdoc jsdoc/state/addHierarchicalFacetRefinement}} {{> jsdoc jsdoc/state/addNumericRefinement}} {{> jsdoc jsdoc/state/addTagRefinement}} {{> jsdoc jsdoc/state/clearRefinements}} {{> jsdoc jsdoc/state/clearTags}} {{> jsdoc jsdoc/state/getConjunctiveRefinements}} {{> jsdoc jsdoc/state/getDisjunctiveRefinements}} {{> jsdoc jsdoc/state/getExcludeRefinements}} {{> jsdoc jsdoc/state/getHierarchicalFacetBreadcrumb}} {{> jsdoc jsdoc/state/getHierarchicalFacetByName}} {{> jsdoc jsdoc/state/getHierarchicalRefinement}} {{> jsdoc jsdoc/state/getNumericRefinements}} {{> jsdoc jsdoc/state/getNumericRefinement}} {{> jsdoc jsdoc/state/getRefinedDisjunctiveFacets}} {{> jsdoc jsdoc/state/getRefinedHierarchicalFacets}} {{> jsdoc jsdoc/state/getUnrefinedDisjunctiveFacets}} {{> jsdoc jsdoc/state/isConjunctiveFacet}} {{> jsdoc jsdoc/state/isDisjunctiveFacetRefined}} {{> jsdoc jsdoc/state/isDisjunctiveFacet}} {{> jsdoc jsdoc/state/isExcludeRefined}} {{> jsdoc jsdoc/state/isFacetRefined}} {{> jsdoc jsdoc/state/isHierarchicalFacetRefined}} {{> jsdoc jsdoc/state/isHierarchicalFacet}} {{> jsdoc jsdoc/state/isNumericRefined}} {{> jsdoc jsdoc/state/isTagRefined}} {{> jsdoc jsdoc/state/make}} {{> jsdoc jsdoc/state/removeExcludeRefinement}} {{> jsdoc jsdoc/state/removeFacet}} {{> jsdoc jsdoc/state/removeFacetRefinement}} {{> jsdoc jsdoc/state/removeDisjunctiveFacet}} {{> jsdoc jsdoc/state/removeDisjunctiveFacetRefinement}} {{> jsdoc jsdoc/state/removeHierarchicalFacet}} {{> jsdoc jsdoc/state/removeHierarchicalFacetRefinement}} {{> jsdoc jsdoc/state/removeTagRefinement}} {{> jsdoc jsdoc/state/setDisjunctiveFacets}} {{> jsdoc jsdoc/state/setFacets}} {{> jsdoc jsdoc/state/setHitsPerPage}} {{> jsdoc jsdoc/state/setPage}} {{> jsdoc jsdoc/state/setQueryParameters}} {{> jsdoc jsdoc/state/setQueryParameter}} {{> jsdoc jsdoc/state/setQuery}} {{> jsdoc jsdoc/state/setTypoTolerance}} {{> jsdoc jsdoc/state/toggleDisjunctiveFacetRefinement}} {{> jsdoc jsdoc/state/toggleExcludeFacetRefinement}} {{> jsdoc jsdoc/state/toggleConjunctiveFacetRefinement}} {{> jsdoc jsdoc/state/toggleHierarchicalFacetRefinement}} {{> jsdoc jsdoc/state/toggleFacetRefinement}} {{> jsdoc jsdoc/state/toggleTagRefinement}} {{> jsdoc jsdoc/state/validate}}
+
 
