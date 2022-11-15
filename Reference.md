@@ -67,7 +67,7 @@ There are two ways to generate a query to Algolia, using:
 You can also search facet values with [`searchForFacetValues`](#searchforfacetvalues). This
 method can be called in the same way that `searchOnce`.
 
-You can determine if there is an ongoing search with [`hasPendingRequests`(#haspendingrequests) or by listening to the [`searchQueueEmpty`](#searchqueueempty) event.
+You can determine if there is an ongoing search with [`hasPendingRequests`](#haspendingrequests) or by listening to the [`searchQueueEmpty`](#searchqueueempty) event.
 
 ## search
 
@@ -198,8 +198,6 @@ Parameter | Type | Description
 
 Sets the text query used for the search.
 
-This method resets the current page to 0.
-
 ### Parameter
 
 Parameter | Type | Description
@@ -213,8 +211,6 @@ Parameter | Type | Description
 ![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
 
 Updates the name of the index that will be targeted by the query.
-
-This method resets the current page to 0.
 
 ### Parameter
 
@@ -559,16 +555,47 @@ the answer from Algolia. They are accessible using the
 
 ## Methods
 
-### clearRefinements
 ### addDisjunctiveFacetRefinement
+
+`addDisjunctiveFacetRefinement ( facetvalue ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Adds a disjunctive filter to a faceted attribute with the value provided. If the filter is already set, it doesn't change the filters.
+
+#### Parameters
+
+Parameter | Type | Description
+-|-|-
+`facet`|`string`|The facet to refine
+`value`|`string`|The associated value (will be converted to string)
+
 ### removeDisjunctiveFacetRefinement
-### hasRefinements
+
+`removeDisjunctiveFacetRefinement ( facetvalue ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Removes a disjunctive filter to a faceted attribute with the value provided. If the filter is not set, it doesn't change the filters.
+
+If the value is omitted, then this method will remove all the filters for the attribute.
+
+#### Parameters
+
+Parameter | Type | Description
+-|-|-
+`facet`|`string`|The facet to refine
+`value`|`string`|The associated value
+
+### [clearRefinements](#clearrefinements)
+
+### [hasRefinements](#hasrefinements)
 
 # Hierarchical facets
 
-Hierarchical facets are useful to build such navigation menus:
+Hierarchical facets are useful to build hierarchical navigation menus, such as:
 
-```sh
+```
 | products
   > fruits
     > citrus
@@ -577,15 +604,11 @@ Hierarchical facets are useful to build such navigation menus:
     | apples
 ```
 
-Here, we refined the search this way:
-- click on fruits
-- click on citrus
-
 ## Usage
 
-To build such menu, you need to use hierarchical faceting:
+To build a hierarchical menu, use hierarchical faceting:
 
-```javascript
+```js
 var helper = algoliasearchHelper(client, indexName, {
   hierarchicalFacets: [{
     name: 'products',
@@ -594,7 +617,7 @@ var helper = algoliasearchHelper(client, indexName, {
 });
 ```
 
-Given your objects looks like this:
+If your objects look like this:
 
 ```json
 {
@@ -607,14 +630,13 @@ Given your objects looks like this:
 }
 ```
 
-And you refine `products`:
+And you refine `products` like this:
 
 ```js
 helper.toggleFacetRefinement('products', 'fruits > citrus');
 ```
 
-You will get a hierarchical presentation of your facet values: a navigation menu
-of your facet values.
+You will get a hierarchical navigation menu of your facet values.
 
 ```js
 helper.on('result', function(event){
@@ -641,11 +663,12 @@ helper.on('result', function(event){
 });
 ```
 
-To ease navigation, we always:
-- provide the root level categories
-- provide the current refinement sub categories (`fruits > citrus > *`: n + 1)
-- provide the parent refinement (`fruits > citrus` => `fruits`: n -1) categories
-- refine the search using the current hierarchical refinement
+To ease navigation, the engine:
+
+- Provides root level categories
+- Provides the current refinement sub-categories (`fruits > citrus > *`: n + 1)
+- Provides the parent refinement (`fruits > citrus` => `fruits`: n -1) categories
+- Refines the search using the current hierarchical refinement
 
 ## Multiple values per level
 
@@ -714,6 +737,7 @@ var helper = algoliasearchHelper(client, indexName, {
 ```
 
 The available sort tokens are:
+
 - count
 - isRefined
 - name
@@ -721,7 +745,7 @@ The available sort tokens are:
 
 ## Restrict results and hierarchical values to non-root level
 
-Let's say you have a lot of levels:
+If you have a lot of levels But you only want to get the values starting at "citrus", you can use `rootPath`
 
 ```
 - fruits
@@ -730,11 +754,9 @@ Let's say you have a lot of levels:
       - spicy
 ```
 
-But you only want to get the values starting at "citrus", you can use `rootPath`
+Specify `rootPath` to filter the hierarchical values:
 
-You can specify an root path to filter the hierarchical values
-
-```
+```js
 var helper = algoliasearchHelper(client, indexName, {
   hierarchicalFacets: [{
     name: 'products',
@@ -744,13 +766,13 @@ var helper = algoliasearchHelper(client, indexName, {
 });
 ```
 
-Having a rootPath will refine the results on it **automatically**.
+Setting a rootPath will refine the results on it **automatically**.
 
 ## Hide parent level of current parent level
 
-By default the hierarchical facet is going to return the child and parent facet values of the current refinement.
+By default the hierarchical facet returns the child and parent facet values of the current refinement.
 
-If you do not want to get the parent facet values you can set showParentLevel to false
+If you don't want to get the parent facet values, set `showParentLevel` to `false`:
 
 ```js
 var helper = algoliasearchHelper(client, indexName, {
@@ -764,10 +786,52 @@ var helper = algoliasearchHelper(client, indexName, {
 
 ## Methods
 
-{{> jsdoc jsdoc/helper/addHierarchicalFacetRefinement}}
-{{> jsdoc jsdoc/helper/getHierarchicalFacetBreadcrumb}}
-{{> jsdoc jsdoc/helper/removeHierarchicalFacetRefinement}}
-{{> jsdoc jsdoc/helper/toggleFacetRefinement}}
+### addHierarchicalFacetRefinement
+
+`addHierarchicalFacetRefinement ( facetpath ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Adds a refinement on a hierarchical facet. It will throw an exception if the facet is not defined or if the facet is already refined.
+
+#### Parameters
+
+Parameter | Type | Description
+-|-|-
+`facet`|`string`|The facet name
+`path`|`string`|The hierarchical facet path
+
+### getHierarchicalFacetBreadcrumb
+
+`getHierarchicalFacetBreadcrumb ( facetName ) ⇒ array.<string>`
+
+Get the current breadcrumb for a hierarchical facet, as an array
+
+#### Parameter
+
+Parameter | Type | Description
+-|-|-
+`facetName`|`string`|Hierarchical facet name
+
+#### Returns
+
+`array.<string>` - the path as an array of strings.
+
+### removeHierarchicalFacetRefinement
+
+`removeHierarchicalFacetRefinement ( facet ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Removes the refinement set on a hierarchical facet.
+
+#### Parameter
+
+Parameter | Type | Description
+-|-|-
+`facet`|`string`|The facet name
+
+### [toggleFacetRefinement](#togglefacetrefinement)
 
 # Facet exclusions
 
@@ -777,11 +841,85 @@ you specify wich value not to keep in the results. See the
 [conjunctive facets](#conjunctive-facets) for more information
 on how to configure them.
 
-{{> jsdoc jsdoc/helper/addFacetExclusion}}
-{{> jsdoc jsdoc/helper/removeFacetExclusion}}
-{{> jsdoc jsdoc/helper/toggleFacetExclusion}}
-{{> jsdoc jsdoc/helper/hasRefinements}}
-{{> jsdoc jsdoc/helper/isExcluded}}
+## addFacetExclusion
+
+`addFacetExclusion ( facetvalue ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Adds a an exclusion filter to a faceted attribute with the value provided. If the filter is already set, it doesn't change the filters.
+
+### Parameters
+
+Parameter | Type | Description
+-|-|-
+`facet`|`string`|The facet to refine
+`value`|`string`|The associated value (will be converted to string)
+
+## removeFacetExclusion
+
+`removeFacetExclusion ( facetvalue ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Removes an exclusion filter to a faceted attribute with the value provided. If the filter is not set, it doesn't change the filters.
+
+If the value is omitted, then this method will remove all the filters for the attribute.
+
+### Parameters
+
+Parameter | Type | Description
+-|-|-
+`facet`|`string`|The facet to refine
+`value`|`string`|The associated value
+
+## toggleFacetExclusion
+
+`toggleFacetExclusion ( facetvalue ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Adds or removes an exclusion filter to a faceted attribute with the value provided. If the value is set then it removes it, otherwise it adds the filter.
+
+### Parameters
+
+Parameter | Type | Description
+-|-|-
+`facet`|`string`|The facet to refine
+`value`|`string`|The associated value
+
+## isExcluded
+
+`isExcluded ( facetvalue ) ⇒ boolean`
+
+Check if a value is excluded for a specific faceted attribute. If the value is omitted then the function checks if there is any excluding refinements.
+
+### Parameters
+
+Parameter | Type | Description
+-|-|-
+`facet`|`string`|Name of the attribute for used for faceting
+`value`|`string`|Optional value. If passed will test that this value is filtering the given facet.
+
+### Returns
+
+`boolean` - 'true` if refined
+
+### Examples
+
+```js
+helper.isExcludeRefined('color'); // false
+helper.isExcludeRefined('color', 'blue') // false
+helper.isExcludeRefined('color', 'red') // false
+
+helper.addFacetExclusion('color', 'red');
+
+helper.isExcludeRefined('color'); // true
+helper.isExcludeRefined('color', 'blue') // false
+helper.isExcludeRefined('color', 'red') // true
+```
+
+## [hasRefinements](#hasrefinements)
 
 # Numeric filters
 
@@ -789,9 +927,59 @@ The numeric filters don't require any configuration. However
 they require that the attribute is stored as a number in
 Algolia.
 
-{{> jsdoc jsdoc/helper/addNumericRefinement}}
-{{> jsdoc jsdoc/helper/removeNumericRefinement}}
-{{> jsdoc jsdoc/helper/getNumericRefinement}}
+## addNumericRefinement
+
+`addNumericRefinement ( attributeoperatorvalue ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Adds a an numeric filter to an attribute with the operator and value provided. If the filter is already set, it doesn't change the filters.
+
+### Parameters
+
+Parameter | Type | Description
+-|-|-
+`attribute`|`string`|The attribute on which the numeric filter applies
+`operator`|`string`|The operator of the filter
+`value`|`number`|The value of the filter
+
+## removeNumericRefinement
+
+`removeNumericRefinement ( attributeoperatorvalue ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Removes an numeric filter to an attribute with the operator and value provided. If the filter is not set, it doesn't change the filters.
+
+Some parameters are optional, triggering different behavior:
+
+- If the value isn't provided, then all the numeric value will be removed for the specified attribute/operator couple.
+- If the operator isn't provided either, then all the numeric filter on this attribute will be removed.
+
+### Parameters
+
+Parameter | Type | Description
+-|-|-
+`attribute`|`string`|The attribute on which the numeric filter applies
+`operator`|`string`|The operator of the filter
+`value`|`number`|The value of the filter
+
+## getNumericRefinement
+
+`getNumericRefinement ( attributeoperator ) ⇒ (number|number[])[]`
+
+Return the current refinement for the (attribute, operator)
+
+### Parameters
+
+Parameter | Type | Description
+-|-|-
+`attribute`|`string`|Attribute in the record
+`operator`|`string`|Operator applied on the refined values
+
+### Returns
+
+`(number|number[])[]` - refined values.
 
 # Tag filters
 
@@ -799,17 +987,126 @@ The tag filters don't require any configuration. However,
 they require to be stored in the `_tags` attribute in
 Algolia.
 
-{{> jsdoc jsdoc/helper/clearTags}}
-{{> jsdoc jsdoc/helper/addTag}}
-{{> jsdoc jsdoc/helper/removeTag}}
-{{> jsdoc jsdoc/helper/toggleTag}}
-{{> jsdoc jsdoc/helper/hasTag}}
-{{> jsdoc jsdoc/helper/getTags}}
+## clearTags
+
+`clearTags ( ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Remove all the tag filters.
+
+## addTag
+
+`addTag ( tag ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Adds a tag filter with the tag provided. If the filter is already set, it doesn't change the filters.
+
+### Parameter
+
+Parameter | Type | Description
+-|-|-
+`tag`|`string`|The tag to add to the filter
+
+## removeTag
+
+`removeTag ( tag ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Removes a tag filter with the tag provided. If the filter is not set, it doesn't change the filters.
+
+### Parameter
+
+Parameter | Type | Description
+-|-|-
+`tag`|`string`|Tag to remove from the filter
+
+## toggleTag
+
+`toggleTag ( tag ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Adds or removes a tag filter with the value provided. If the value is set then it removes it, otherwise it adds the filter.
+
+### Parameter
+
+Parameter | Type | Description
+-|-|-
+`tag`|`string`|Tag to remove or add
+
+## hasTag
+
+`hasTag ( tag ) ⇒ boolean`
+
+Check if the string is a currently filtering tag.
+
+### Parameter
+
+Parameter | Type | Description
+-|-|-
+`tag`|`string`|Tag to check
+
+### Returns
+
+`boolean`
+
+## getTags
+
+`getTags ( ) ⇒ string[]`
+
+Get all the tags currently set to filters the results.
+
+### Returns
+
+`string[]` - the list of tags currently set.
 
 # State management
 
-{{> jsdoc jsdoc/helper/setState}}
-{{> jsdoc jsdoc/helper/overrideStateWithoutTriggeringChangeEvent}}
+## setState
+
+`setState ( newState ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg) ![event:change](images/buttons/event_change.svg)
+
+Set the whole state.
+
+> **Warning**
+> Will erase THE previous state.
+
+### Parameter
+
+Parameter | Type | Description
+-|-|-
+`newState`|[`SearchParameters`](#searchparameters)|The new state
+
+## overrideStateWithoutTriggeringChangeEvent
+
+`overrideStateWithoutTriggeringChangeEvent ( newState ) ⇒ AlgoliaSearchHelper`
+
+![chainable](images/buttons/chainable.svg)
+
+Override the current state without triggering a change event. Do not use this method unless you know what you are doing. (see the example for a legit use case)
+
+### Parameter
+
+Parameter | Type | Description
+-|-|-
+`newState`|[`SearchParameters`](#searchparameters)|The new state
+
+### Examples
+
+```js
+helper.on('change', function(state){
+   // In this function you might want to find a way to store the state in the url/history
+   updateYourURL(state)
+ })
+ window.onpopstate = function(event){
+   // This is naive though as you should check if the state is really defined etc.
+   helper.overrideStateWithoutTriggeringChangeEvent(event.state).search()
+```
 
 # Events
 
