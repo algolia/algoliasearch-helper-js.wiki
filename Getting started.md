@@ -5,7 +5,7 @@ to the JS client, the Helper is focused on providing search only
 features, and provides an higher level API which will give you an
 easy access to advanced search filters.
 
-This **getting started** will show you how to:
+This **getting started** guide will show you how to:
 
  - Integrate the helper in a webpage
  - Build a complete search-as-you-type experience without a JS framework

@@ -7,7 +7,7 @@ also all the filters available should be too.
 
 ![The search flow](images/concepts/search_cycle.svg)
 
-# The source of truth of the UI
+# The source of truth
 
 The Helper stores and keeps track of the successive filters applied in
 your search UI. It is the source of truth for your search parameters. This
@@ -62,7 +62,7 @@ attributes. For each attribute, you can combine sets of constraints. Those
 filters for any numerical data, but also with dates if converted to timestamps
 in the records.
 
-## Conjunctive and excluding facets
+## Facets
 
 With facets, you can filter in or out the results based on the values that an
 attribute can take. Let's take an example: 
@@ -89,7 +89,7 @@ want values.
 These facets need to be declared so that the values can be retrieved and
 then filtered through the UI ([[see the configuration|Reference#conjunctive-facets]]).
 
-## Disjunctive faceting
+### Disjunctive faceting
 
 With Algolia you can retrieve for each faceted attribute the most used
 values in your results. This means that if a value is not in your
@@ -121,7 +121,7 @@ will be created.
 These facets need to be declared so that the values can be retrieved and
 then filtered through the UI ([[see the configuration|Reference#disjunctive-facets]]).
 
-## Hierarchical faceting
+### Hierarchical faceting
 
 The hierarchical facets extends the concepts used in the disjunctive faceting
 in order to be able to organize the values in a tree like fashion.
@@ -156,7 +156,7 @@ smart tricks to help you make the best search UI:
  - Immutable model
  - Smart page handling
 
-## Event based
+## Event-based
 
 In UIs, it's very likely that you will have more than a single point where you
 want to update and trigger a new search. On the other hand, it's very unlikely
