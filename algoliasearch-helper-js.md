@@ -1,8 +1,6 @@
-# algoliasearch-helper-js
+**[[Check out the README|https://github.com/algolia/algoliasearch-helper-js#readme]] for information about the algoliasearch-helper-js, examples and features.**
 
-**[[Check out the README|https://github.com/algolia/algoliasearch-helper-js#readme]] for information about the Helper, examples and features.**
-
-## Updating
+# Updating
 
 https://github.com/algolia/algoliasearch-helper-js/blob/develop/README.md
 
